@@ -1,8 +1,12 @@
-# ⚡ Ignite — Gestão de Carteiras & Rebalanceamento Inteligente
+# ⚡ Ignite — Gestão de Carteiras & Rebalanceamento Inteligente / Smart Portfolio Management & Rebalancing
 
+> **[English](#-overview-en)** | **[Português](#-visão-geral-do-projeto)**
+> 
 > **Ignite** é um sistema de alta precisão para gestão de carteiras de investimentos, rebalanceamento automático com **Algoritmo Greedy**, análise fundamentalista (**Nota Ignite / Diagrama AUVP**), simulação de aportes, cálculo de rendimentos de renda fixa com deduções fiscais/feriados, acompanhamento de proventos e evolução patrimonial.
 > 
-> Construído com **Next.js 16 (App Router + Turbopack)**, **Prisma ORM (PostgreSQL)**, **NextAuth.js v5**, **TailwindCSS v4** e **Docker**.
+> *Ignite is a high-precision investment portfolio management system featuring automated rebalancing with **Greedy Algorithm**, fundamentalist scoring, contribution simulation, Brazilian CDI fixed-income calculations, and dividend tracking.*
+> 
+> Built with **Next.js 16 (App Router + Turbopack)**, **Prisma ORM (PostgreSQL)**, **NextAuth.js v5**, **TailwindCSS v4**, and **Docker**.
 
 ---
 
@@ -60,6 +64,23 @@ O **Ignite** é uma plataforma web completa que automatiza todo esse ciclo com r
 - **Calculadora de Perfil de Investidor (Suitability)**: Sugere metas de alocação alinhadas com a idade e tolerância a risco do usuário.
 - **Central de Ajuda (FAQ)**: Documentação interativa embarcada no painel explicando regras de imposto, cálculo do número mágico e rebalanceamento.
 - **Autenticação Flexível (NextAuth v5)**: Suporte a Login tradicional (E-mail/Senha hash bcrypt) e Login Social (Google OAuth 2.0).
+
+---
+
+## 🌐 Overview (EN)
+
+### The Problem
+Investors following an **Asset Allocation** strategy need to maintain target percentages across multiple asset classes (Domestic Stocks, International Stocks, Real Estate Trusts / REITs, Crypto, Fixed Income). Market fluctuations cause portfolios to drift away from target allocations, requiring periodic rebalancing.
+
+### The Solution
+**Ignite** is a full-featured web application that automates this workflow with mathematical precision:
+- **7 Asset Classes**: Domestic & International Equities, Real Estate Trusts (FIIs/REITs), Crypto, and Fixed Income.
+- **Smart Rebalancing Engine**: Uses a **Greedy Algorithm** to allocate new contributions to the most underweight assets.
+- **Fundamentalist Scoring (Ignite Score)**: Custom weighted checklists (0-10) for evaluating asset quality.
+- **Fixed Income Yield Calculation**: Pro-rata daily yield based on official Brazilian Central Bank (CDI) rates, accounting for Brazilian holidays.
+- **Real-Time Quotes**: B3 & global market prices via Brapi.dev and Yahoo Finance.
+- **Magic Number Calculation**: Determines exact shares needed for dividend reinvestment loops.
+- **Comprehensive Testing & Security**: 200+ unit tests with Vitest, E2E tests with Playwright, and PostgreSQL in Docker.
 
 ---
 

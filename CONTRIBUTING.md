@@ -1,30 +1,117 @@
-# Contribuindo com o Ignite
+# ⚡ Contributing to Ignite / Contribuindo com o Ignite
+
+> **[English](#english)** | **[Português](#português)**
+
+---
+
+<a name="english"></a>
+## 🌐 English Guide
+
+First of all, thank you for your interest in contributing to **Ignite**! 🎉  
+Whether you're a beginner or an experienced developer, all contributions (from bug reports to major refactorings) are warmly welcomed.
+
+Please read the guidelines below to ensure a smooth and organized workflow.
+
+### 🚀 How to Contribute
+
+#### 1. Found a Bug?
+- Check existing **Issues** to see if it has already been reported.
+- If not, open a new Issue using the **Bug Report** template with:
+  - Step-by-step instructions to reproduce the bug.
+  - Expected vs. actual behavior.
+  - Screenshots or terminal logs (if applicable).
+
+#### 2. Suggesting a Feature?
+- Open an Issue using the **Feature Request** template (`enhancement` label).
+- Explain the use case clearly and how it benefits Ignite users.
+
+#### 3. Submitting Code (Pull Request)?
+
+##### Local Setup Steps:
+1. **Fork** the repository to your GitHub account.
+2. **Clone** your fork locally:
+   ```bash
+   git clone https://github.com/YOUR-USERNAME/ignite-financas.git
+   cd ignite-financas
+   ```
+3. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+4. **Setup environment variables**:
+   ```bash
+   cp .env.example .env
+   ```
+5. **Start PostgreSQL database with Docker**:
+   ```bash
+   docker-compose up -d db
+   ```
+6. **Approve post-install scripts (Prisma/esbuild)**:
+   ```bash
+   npm install-scripts approve @prisma/client @prisma/engines prisma esbuild unrs-resolver
+   ```
+7. **Sync database schema and generate Prisma Client**:
+   ```bash
+   npx prisma db push
+   ```
+8. **Run development server**:
+   ```bash
+   npm run dev
+   ```
+9. Access the app at **`http://localhost:3000`**.
+
+### 🧪 Code Validation & Quality
+
+Before submitting your Pull Request, run the following checks:
+
+```bash
+# Code linting
+npm run lint
+
+# Unit tests (Vitest)
+npm test
+
+# E2E tests (Playwright)
+npm run test:e2e
+
+# Portfolio validation script
+npm run validate:carteira
+
+# Production build test
+npm run build
+```
+
+#### Pull Request Rules:
+- Create a descriptive branch: `git checkout -b feature/new-dashboard-chart` or `git checkout -b bugfix/cdi-calculation`.
+- Ensure all tests pass cleanly in Vitest and Playwright.
+- Keep the PR description clear and reference related issues (e.g., `Closes #12`).
+
+---
+
+<a name="português"></a>
+## 🇧🇷 Guia em Português
 
 Primeiramente, obrigado pelo seu interesse em contribuir para o **Ignite**! 🎉  
 Seja você um iniciante ou um dev sênior, todas as contribuições (desde relatar bugs até sugerir grandes refatorações) são muito bem-vindas.
 
 Para manter o projeto organizado e seguro, pedimos que leia e siga as diretrizes abaixo.
 
----
+### 🚀 Como Contribuir
 
-## 🚀 Como Contribuir
-
-### 1. Encontrou um bug?
-Se você identificou um erro em cálculos matemáticos, falha na busca de cotações ou problema na interface:
+#### 1. Encontrou um bug?
 - Verifique nas **Issues** do repositório se o problema já não foi relatado.
-- Se for inédito, abra uma nova Issue descrevendo detalhadamente:
+- Se for inédito, abra uma nova Issue utilizando o template de **Bug Report**:
   - Passo a passo para reproduzir o comportamento.
   - O comportamento esperado vs. o comportamento observado.
-  - (Opcional) Screenshots ou logs de terminal.
+  - Screenshots ou logs do terminal (se aplicável).
 
-### 2. Quer sugerir uma nova funcionalidade?
-- Crie uma Issue com a tag `enhancement` (melhoria).
+#### 2. Quer sugerir uma nova funcionalidade?
+- Crie uma Issue com o template de **Feature Request** (tag `enhancement`).
 - Explique de forma clara o caso de uso e como essa nova funcionalidade melhora a vida de quem investe utilizando o **Ignite**.
 
-### 3. Quer enviar código (Pull Request)?
-Excelente! Siga este passo a passo para configurar seu ambiente local:
+#### 3. Quer enviar código (Pull Request)?
 
-#### Passos para rodar localmente
+##### Passos para rodar localmente:
 1. **Faça o Fork** do repositório para a sua conta no GitHub.
 2. **Clone** o seu fork para a sua máquina local:
    ```bash
@@ -57,39 +144,41 @@ Excelente! Siga este passo a passo para configurar seu ambiente local:
    ```
 9. A aplicação estará rodando em **`http://localhost:3000`**.
 
----
-
-## 🧪 Validação e Qualidade do Código
+### 🧪 Validação e Qualidade do Código
 
 Antes de abrir seu Pull Request, execute os comandos de verificação:
 
-- **Linting**:
-  ```bash
-  npm run lint
-  ```
-- **Testes Unitários (Vitest)**:
-  ```bash
-  npm test
-  ```
-- **Sanidade da Carteira**:
-  ```bash
-  npm run validate:carteira
-  ```
-- **Build do Projeto**:
-  ```bash
-  npm run build
-  ```
+```bash
+# Verificação de linting
+npm run lint
 
-#### Regras para o Pull Request (PR)
-- Crie uma *branch* descritiva para sua alteração: `git checkout -b feature/nova-interface` ou `git checkout -b bugfix/calculo-cdi`.
-- Certifique-se de que todos os testes no Vitest passam sem erros.
-- Mantenha a descrição do seu PR clara, referenciando a Issue relacionada (ex: `Fixes #12`).
+# Testes unitários (Vitest)
+npm test
 
----
+# Testes End-to-End (Playwright)
+npm run test:e2e
 
-## 📜 Código de Conduta
-O ambiente de código aberto deve ser seguro, inclusivo e colaborativo. Ao contribuir com este projeto, você concorda em respeitar todos os colaboradores e manter as discussões focadas no aprimoramento técnico e na comunidade.
+# Sanidade matemática da carteira
+npm run validate:carteira
+
+# Validação do build de produção
+npm run build
+```
+
+#### Regras para o Pull Request (PR):
+- Crie uma *branch* descritiva: `git checkout -b feature/nova-interface` ou `git checkout -b bugfix/calculo-cdi`.
+- Certifique-se de que todos os testes no Vitest e Playwright passam sem erros.
+- Mantenha a descrição do seu PR clara, referenciando a Issue relacionada (ex: `Closes #12`).
 
 ---
 
-Obrigado por ajudar a tornar o **Ignite** a melhor plataforma open-source de Gestão de Carteiras! ⚡
+## 📜 Code of Conduct / Código de Conduta
+O ambiente de código aberto deve ser seguro, inclusivo e colaborativo. Ao contribuir com este projeto, você concorda em respeitar todos os colaboradores e manter as discussões focadas no aprimoramento técnico.
+
+*The open-source environment must be safe, inclusive, and collaborative. By contributing, you agree to respect all contributors and keep discussions focused on technical improvement.*
+
+---
+
+<p align="center">
+  <sub>⚡ Thank you for helping make <strong>Ignite</strong> the best open-source Portfolio Management platform! / Obrigado por tornar o <strong>Ignite</strong> incrível!</sub>
+</p>

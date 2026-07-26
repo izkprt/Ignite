@@ -1,6 +1,8 @@
-# ⚡ Ignite 
+# ⚡ Ignite — Gestão de Carteiras & Rebalanceamento Inteligente
 
-> **Ignite** é um sistema completo de gestão de carteira de investimentos com rebalanceamento automático, simulador inteligente de aportes (Algoritmo Greedy), análise fundamentalista (Nota Ignite / Diagrama AUVP), acompanhamento de proventos e evolução patrimonial. Construído com **Next.js 16**, **Prisma ORM**, **PostgreSQL** e **Docker**.
+> **Ignite** é um sistema de alta precisão para gestão de carteiras de investimentos, rebalanceamento automático com **Algoritmo Greedy**, análise fundamentalista (**Nota Ignite / Diagrama AUVP**), simulação de aportes, cálculo de rendimentos de renda fixa com deduções fiscais/feriados, acompanhamento de proventos e evolução patrimonial.
+> 
+> Construído com **Next.js 16 (App Router + Turbopack)**, **Prisma ORM (PostgreSQL)**, **NextAuth.js v5**, **TailwindCSS v4** e **Docker**.
 
 ---
 
@@ -9,22 +11,29 @@
 - [1. Visão Geral do Projeto](#1-visão-geral-do-projeto)
 - [2. Arquitetura e Modelagem de Dados](#2-arquitetura-e-modelagem-de-dados)
 - [3. Guia de Variáveis de Ambiente (.env)](#3-guia-de-variáveis-de-ambiente-env)
-- [4. Regras de Negócio Detalhadas (Fórmulas)](#4-regras-de-negócio-detalhadas-fórmulas)
-  - [4.1. Preço Médio Ponderado](#41-preço-médio-ponderado)
+- [4. Regras de Negócio e Fórmulas Financeiras](#4-regras-de-negócio-e-fórmulas-financeiras)
+  - [4.1. Preço Médio Ponderado (PM)](#41-preço-médio-ponderado-pm)
   - [4.2. Valor de Mercado e Lucro/Prejuízo](#42-valor-de-mercado-e-lucroprejuízo)
-  - [4.3. Lógica de Rebalanceamento](#43-lógica-de-rebalanceamento)
+  - [4.3. Rebalanceamento e Alocação Ideal](#43-rebalanceamento-e-alocação-ideal)
   - [4.4. Simulação de Aporte (Algoritmo Greedy)](#44-simulação-de-aporte-algoritmo-greedy)
-  - [4.5. Número Mágico (FIIs)](#45-número-mágico-fiis)
+  - [4.5. Número Mágico (FIIs e REITs)](#45-número-mágico-fiis-e-reits)
   - [4.6. Rendimento Pro-Rata Diário do CDI (Renda Fixa)](#46-rendimento-pro-rata-diário-do-cdi-renda-fixa)
   - [4.7. Nota Ignite & Checklist Fundamentalista (0 a 10)](#47-nota-ignite--checklist-fundamentalista-0-a-10)
-- [5. Instruções de Inicialização (Docker)](#5-instruções-de-inicialização-docker)
-- [6. Funcionalidades Extras](#6-funcionalidades-extras)
-  - [6.1. 🏆 Nota Ignite (Critérios & Pergunta Management)](#61--nota-ignite-critérios--pergunta-management)
-  - [6.2. 🖼️ Customização de Avatar e Perfil de Investimento](#62-️-customização-de-avatar-e-perfil-de-investimento)
-  - [6.3. 🧪 Script de Validação de Carteira](#63--script-de-validação-de-carteira)
-  - [6.4. 🌙 Tema Dark, Proventos & Real-Time Quotes](#64--tema-dark-proventos--real-time-quotes)
-- [7. OpenAPI e Documentação](#7-openapi-e-documentação)
-- [8. Engenharia, Testes e Qualidade de Código](#8-engenharia-testes-e-qualidade-de-código)
+  - [4.8. Calculadora de Perfil de Investidor (Suitability)](#48-calculadora-de-perfil-de-investidor-suitability)
+- [5. Recursos e Funcionalidades do Sistema](#5-recursos-e-funcionalidades-do-sistema)
+  - [5.1. 📊 Rebalanceamento & Painel de Ativos](#51--rebalanceamento--painel-de-ativos)
+  - [5.2. 🏆 Gestão de Critérios (Nota Ignite)](#52--gestão-de-critérios-nota-ignite)
+  - [5.3. 💰 Extrato e Gráficos de Proventos](#53--extrato-e-gráficos-de-proventos)
+  - [5.4. ❓ Central de Ajuda & FAQ Integrado](#54--central-de-ajuda--faq-integrado)
+  - [5.5. 🎯 Perfil de Investidor (Suitability)](#55--perfil-de-investidor-suitability)
+  - [5.6. 🖼️ Customização de Avatar e Conta de Usuário](#56-️-customização-de-avatar-e-conta-de-usuário)
+  - [5.7. 🧪 Script de Validação da Carteira](#57--script-de-validação-da-carteira)
+- [6. Instruções de Inicialização e Execução](#6-instruções-de-inicialização-e-execução)
+  - [6.1. Desenvolvimento Local com Docker Compose](#61-desenvolvimento-local-com-docker-compose)
+  - [6.2. Permissão de Scripts de Instalação (npm allowScripts)](#62-permissão-de-scripts-de-instalação-npm-allowscripts)
+  - [6.3. Build de Produção Standalone](#63-build-de-produção-standalone)
+- [7. API REST & Especificação OpenAPI 3.0](#7-api-rest--especificação-openapi-30)
+- [8. Testes, Engenharia e Integração Contínua (CI/CD)](#8-testes-engenharia-e-integração-contínua-cicd)
 - [9. Stack Tecnológica](#9-stack-tecnológica)
 
 ---
@@ -32,37 +41,33 @@
 ## 1. Visão Geral do Projeto
 
 ### O Problema
+Investidores que adotam a estratégia de **Asset Allocation** (Alocação de Ativos) precisam controlar a proporção do seu patrimônio distribuída entre diferentes classes (Ações Nacionais, Ações Internacionais, FIIs, REITs, Criptomoedas, Renda Fixa e Renda Fixa Internacional). À medida que o mercado oscila, a carteira desvia das metas definidas e exige rebalanceamento constante.
 
-Investidores que seguem a estratégia de **Asset Allocation** (alocação patrimonial) precisam acompanhar constantemente a distribuição percentual dos seus ativos entre diferentes classes (Ações Nacionais, Ações Internacionais, FIIs, REITs, Criptomoedas, Renda Fixa e Renda Fixa Internacional). Quando um ativo ou classe desvia da meta ideal, é necessário **rebalancear a carteira** comprando os ativos mais defasados.
-
-Fazer esse controle manualmente em planilhas é propenso a erros, exige recálculos constantes e não oferece automação ou notas qualitativas de ativos. O **Ignite** resolve esse problema.
+Fazer essa gestão manual em planilhas gera erros de cálculo, consome tempo e dificulta a avaliação qualitativa dos ativos.
 
 ### A Solução
+O **Ignite** é uma plataforma web completa que automatiza todo esse ciclo com rigor matemático e interface intuitiva:
 
-O **Ignite** é um **painel web completo** que:
-
-- Suporta **7 Classes de Ativos** (`ACOES_NACIONAIS`, `ACOES_INTERNACIONAIS`, `FIIS`, `REITS`, `CRIPTO`, `RENDA_FIXA`, `RENDA_FIXA_INTERNACIONAL`).
-- Calcula automaticamente o **preço médio ponderado**, **lucro/prejuízo** e **valor de mercado** de cada ativo.
-- Aplica a **lógica de rebalanceamento** comparando `% Atual` vs. `% Ideal` e indica exatamente quanto comprar de cada ativo.
-- Oferece um **Simulador Inteligente de Aporte** (Algoritmo Greedy) que distribui um valor em R$ de forma otimizada entre os ativos mais defasados.
-- Avalia ativos com a **Nota Ignite (Critérios Fundamentalistas / Diagrama AUVP)** em uma escala de 0 a 10, com perguntas ponderadas e gerenciáveis pelo usuário.
-- Busca **cotações em tempo real** da B3 via APIs (Brapi.dev com fallback para Yahoo Finance).
-- Consulta a **taxa CDI atualizada em tempo real** do Banco Central do Brasil (SGS).
-- Calcula o **Número Mágico** para FIIs (efeito bola de neve de dividendos).
-- Calcula o **rendimento pro-rata diário do CDI com dedução de feriados nacionais** para ativos de Renda Fixa.
-- Registra e visualiza **proventos** (Dividendos, JCP, Rendimentos) com gráfico de escadinha mensal.
-- Registra **snapshots mensais** do patrimônio para acompanhar a evolução ao longo do tempo.
-- Oferece **autenticação** com login por credenciais (e-mail/senha) e login social via Google (NextAuth v5).
-- Suporta **upload e customização de foto de perfil/avatar**.
-- API REST documentada com **OpenAPI 3.0 (Swagger)**.
+- **7 Classes de Ativos**: `ACOES_NACIONAIS`, `ACOES_INTERNACIONAIS`, `FIIS`, `REITS`, `CRIPTO`, `RENDA_FIXA` e `RENDA_FIXA_INTERNACIONAL`.
+- **Cálculo Automático**: Preço Médio Ponderado, Valor de Mercado, Lucro/Prejuízo e Rentabilidade Percentual em tempo real.
+- **Motor de Rebalanceamento**: Identifica desvios entre `% Atual` e `% Ideal` em nível de classe e em nível de ativo individual.
+- **Simulador Inteligente de Aporte (Algoritmo Greedy)**: Distribui qualquer valor financeiro em R$ de forma otimizada para os ativos mais defasados, oferecendo presets rápidos (+R$ 500, +R$ 1.000, +R$ 2.000, +R$ 5.000) e registro instantâneo de ordens.
+- **Nota Ignite (Critérios Fundamentalistas / Diagrama AUVP)**: Atribui notas de 0 a 10 para cada ativo com base em um questionário customizável e ponderado pelo próprio investidor.
+- **Número Mágico (FIIs e REITs)**: Calcula a quantidade de cotas necessárias para que os proventos mensais financiem automaticamente a compra de uma nova cota.
+- **Rendimento Pro-Rata do CDI (Renda Fixa)**: Calcula os rendimentos de CDBs/LCIs/LCAs considerando a taxa CDI oficial do Banco Central (SGS/BCB) e deduzindo feriados nacionais brasileiros.
+- **Cotações em Tempo Real**: Conexão nativa com B3 e bolsas internacionais via Brapi.dev e Yahoo Finance (com cache de 30s).
+- **Extrato & Gráfico de Proventos**: Acompanhamento mensal de Dividendos, JCP e Rendimentos.
+- **Calculadora de Perfil de Investidor (Suitability)**: Sugere metas de alocação alinhadas com a idade e tolerância a risco do usuário.
+- **Central de Ajuda (FAQ)**: Documentação interativa embarcada no painel explicando regras de imposto, cálculo do número mágico e rebalanceamento.
+- **Autenticação Flexível (NextAuth v5)**: Suporte a Login tradicional (E-mail/Senha hash bcrypt) e Login Social (Google OAuth 2.0).
 
 ---
 
 ## 2. Arquitetura e Modelagem de Dados
 
-O banco de dados utiliza **PostgreSQL** gerenciado pelo **Prisma ORM**. O schema está em `prisma/schema.prisma`.
+O banco de dados utiliza **PostgreSQL** gerenciado com tipagem estrita via **Prisma ORM**. O esquema completo está definido em [`prisma/schema.prisma`](file:///c:/Users/Izack/Desktop/Ignite/prisma/schema.prisma).
 
-### Diagrama de Relacionamentos (ER)
+### Diagrama Entidade-Relacionamento (ER)
 
 ```
 ┌─────────────────────────┐
@@ -70,7 +75,7 @@ O banco de dados utiliza **PostgreSQL** gerenciado pelo **Prisma ORM**. O schema
 │─────────────────────────│
 │ id (cuid, PK)           │
 │ name, email, image      │
-│ password (hash)         │
+│ password (hash bcrypt)  │
 │ emailVerified           │
 │ createdAt, updatedAt    │
 │─────────────────────────│
@@ -124,109 +129,200 @@ O banco de dados utiliza **PostgreSQL** gerenciado pelo **Prisma ORM**. O schema
 
 ## 3. Guia de Variáveis de Ambiente (.env)
 
-Consulte o arquivo `.env.example` para configurar as variáveis do sistema:
+Copie o arquivo [`.env.example`](file:///c:/Users/Izack/Desktop/Ignite/.env.example) para `.env` e preencha as variáveis de ambiente:
 
 ```env
+# Conexão com o PostgreSQL
 DATABASE_URL="postgresql://admin:adminpassword@localhost:5432/app_db?schema=public"
+
+# Segredo de Autenticação (NextAuth v5 / Auth.js)
+# Gerar com: openssl rand -base64 32
 AUTH_SECRET="sua_chave_secreta_super_segura"
+
+# Credenciais OAuth Google (Opcional)
 GOOGLE_CLIENT_ID="seu_client_id_google"
 GOOGLE_CLIENT_SECRET="seu_client_secret_google"
 ```
 
 ---
 
-## 4. Regras de Negócio Detalhadas (Fórmulas)
+## 4. Regras de Negócio e Fórmulas Financeiras
 
-### 4.1. Preço Médio Ponderado
+### 4.1. Preço Médio Ponderado (PM)
+Atualizado automaticamente a cada nova transação de compra:
 
 $$\text{PM} = \frac{\sum (\text{Qtd}_{\text{compra}} \times \text{Preço}_{\text{compra}})}{\sum \text{Qtd}_{\text{compra}}}$$
 
 ### 4.2. Valor de Mercado e Lucro/Prejuízo
+$$\text{Valor de Mercado} = \text{Quantidade Atual} \times \text{Preço Atual}$$
+$$\text{Lucro/Prejuízo (R\$)} = \text{Valor de Mercado} - \text{Total Investido}$$
 
-$$\text{Valor Mercado} = \text{Quantidade Atual} \times \text{Preço Atual}$$
-$$\text{Lucro/Prejuízo} = \text{Valor Mercado} - \text{Total Investido}$$
+### 4.3. Rebalanceamento e Alocação Ideal
+Calcula a necessidade de aporte para atingir o percentual ideal desejado:
 
-### 4.3. Lógica de Rebalanceamento
-
-$$\text{Falta (R\$)} = \max\left(0, \left(\text{Patrimônio Total} \times \frac{\text{Meta Ideal \%}}{100}\right) - \text{Valor Mercado Atual}\right)$$
+$$\text{Valor Ideal (R\$)} = \text{Patrimônio Total} \times \left( \frac{\text{Meta Ideal \%}}{100} \right)$$
+$$\text{Necessidade de Aporte (R\$)} = \max\left(0,\, \text{Valor Ideal (R\$)} - \text{Valor de Mercado Atual}\right)$$
 
 ### 4.4. Simulação de Aporte (Algoritmo Greedy)
+O simulador analisa os desvios entre a alocação atual e a ideal. A cada iteração, ele aloca uma fração do valor disponível no ativo com a maior diferença proporcional negativa, garantindo máxima aderência ao objetivo final do investidor.
 
-O simulador aloca o valor disponível de forma iterativa nos ativos que apresentam o maior desvio negativo em relação à sua meta ponderada.
-
-### 4.5. Número Mágico (FIIs)
+### 4.5. Número Mágico (FIIs e REITs)
+Quantidade de cotas necessárias para comprar uma nova cota com o dividendo recebido:
 
 $$\text{Número Mágico} = \left\lceil \frac{\text{Preço Atual da Cota}}{\text{Último Provento por Cota}} \right\rceil$$
 
 ### 4.6. Rendimento Pro-Rata Diário do CDI (Renda Fixa)
+Calculado com base nos dias úteis decorridos, desconsiderando fins de semana e feriados nacionais fixos brasileiros:
 
-Dedução automática de feriados nacionais fixos brasileiros no motor `calcularDiasUteis`.
+$$\text{Taxa Diária} = (1 + \text{CDI}_{\text{anual}})^{\frac{1}{252}} - 1$$
+$$\text{Rendimento} = \text{Valor Investido} \times (1 + \text{Taxa Diária} \times \text{Rentabilidade \%})^{\text{Dias Úteis}}$$
 
 ### 4.7. Nota Ignite & Checklist Fundamentalista (0 a 10)
-
-Calculada dinamicamente no servidor para garantir integridade dos dados:
+Calculada dinamicamente no servidor com base nas respostas do checklist qualitativo do ativo:
 
 $$\text{Nota} = \left( \frac{\sum_{\text{critérios com resposta 'Sim'}} \text{peso}_i}{\sum_{\text{todos os critérios}} \text{peso}_i} \right) \times 10$$
 
+### 4.8. Calculadora de Perfil de Investidor (Suitability)
+Determina o perfil (Conservador, Moderado, Arrojado) considerando pontuação de risco e idade, sugerindo metas padrão por classe:
+- **Conservador**: Foco em Renda Fixa (60%+) e FIIs.
+- **Moderado**: Distribuição equilibrada entre Renda Fixa, Ações e FIIs.
+- **Arrojado**: Maior alocação em Ações Nacionais/Internacionais e Cripto.
+
 ---
 
-## 5. Instruções de Inicialização (Docker)
+## 5. Recursos e Funcionalidades do Sistema
 
-### Ambiente de Desenvolvimento
+### 5.1. 📊 Rebalanceamento & Painel de Ativos
+- Visão geral da carteira por classes de ativos com barra de navegação interativa.
+- Tabelas detalhadas com busca por ticker/nome, filtro por classe e ordenação.
+- Modal de inclusão e edição de ativos com busca integrada de tickers da B3.
+- Registro de transações (Compra e Venda) com recálculo imediato do Preço Médio.
+
+### 5.2. 🏆 Gestão de Critérios (Nota Ignite)
+- Tela dedicada em `/dashboard?tab=questions` (`QuestionManagementView.tsx`).
+- Criação e personalização de perguntas de análise fundamentalista (ex: ROE, Margem Líquida, Governança).
+- Atribuição de pesos para ponderação do cálculo da Nota Ignite (0 a 10).
+- Recurso de **Restaurar Padrões** via `/api/questions/reset`.
+
+### 5.3. 💰 Extrato e Gráficos de Proventos
+- Tela de proventos em `/dashboard?tab=proventos` (`ProventosView.tsx`).
+- Registro manual de proventos por tipo (Dividendo, JCP, Rendimento).
+- Gráfico mensal empilhado para acompanhar o crescimento passivo dos dividendos.
+
+### 5.4. ❓ Central de Ajuda & FAQ Integrado
+- Tela em `/dashboard?tab=faq` (`FaqView.tsx`).
+- Explicações claras e organizadas em sanfonas (accordions) sobre:
+  - Como funciona o algoritmo de rebalanceamento.
+  - Regras de tributação e isenção de R$ 20 mil para vendas de Ações.
+  - Como é calculado o Número Mágico em FIIs.
+  - Como cadastrar ativos e interpretar a Nota Ignite.
+
+### 5.5. 🎯 Perfil de Investidor (Suitability)
+- Modal acessível no cabeçalho da carteira (`InvestorProfileModal.tsx`).
+- Questionário de tolerância a risco e idade.
+- Botão para **Aplicar Sugestão de Alocação** diretamente nas metas da carteira.
+
+### 5.6. 🖼️ Customização de Avatar e Conta de Usuário
+- Modal de foto de perfil (`UserAvatarModal.tsx`).
+- Suporte a URL externa de imagem ou upload via Base64.
+- API dedicada de atualização em `/api/user/avatar`.
+
+### 5.7. 🧪 Script de Validação da Carteira
+- Executável de linha de comando em [`scripts/validate-carteira.ts`](file:///c:/Users/Izack/Desktop/Ignite/scripts/validate-carteira.ts).
+- Testa sanidade matemática, arredondamentos e motores de cálculo com:
+  ```bash
+  npm run validate:carteira
+  ```
+
+---
+
+## 6. Instruções de Inicialização e Execução
+
+### 6.1. Desenvolvimento Local com Docker Compose
 
 ```bash
-# 1. Copiar variáveis de ambiente
+# 1. Clonar o repositório
+git clone https://github.com/SEU-USUARIO/ignite-financas.git
+cd ignite-financas
+
+# 2. Configurar variáveis de ambiente
 cp .env.example .env
 
-# 2. Subir serviços (PostgreSQL + Next.js App)
-docker-compose up -d --build
+# 3. Subir o banco de dados PostgreSQL no Docker
+docker-compose up -d db
 
-# 3. Aplicar schema do banco de dados
+# 4. Aprovar os scripts de pós-instalação nativos do Prisma e esbuild
+npm install-scripts approve @prisma/client @prisma/engines prisma esbuild unrs-resolver
+
+# 5. Sincronizar o schema do banco de dados e gerar o Prisma Client
 npx prisma db push
+
+# 6. Iniciar o servidor de desenvolvimento
+npm run dev
 ```
 
-Aplicação disponível em: **[http://localhost:3000](http://localhost:3000)**
+A aplicação estará disponível em: **[http://localhost:3000](http://localhost:3000)**
 
-### Build de Produção Standalone (~150MB)
-O `Dockerfile` utiliza **Multi-Stage Build** (`deps`, `builder`, `runner`) com exportação `output: 'standalone'` e execução sob o usuário não-root `nextjs:nodejs`.
+### 6.2. Permissão de Scripts de Instalação (npm allowScripts)
+O projeto utiliza a flag `allowScripts` no `package.json` para garantir segurança nos pacotes instalados. Para verificar ou aprovar permissões:
 
----
+```bash
+# Listar pacotes com scripts bloqueados/aprovados
+npm install-scripts ls
 
-## 6. Funcionalidades Extras
+# Aprovar pacotes confiáveis
+npm install-scripts approve @prisma/client @prisma/engines prisma esbuild unrs-resolver
+```
 
-### 6.1. 🏆 Nota Ignite (Critérios & Pergunta Management)
-- Interface dedicada em **Nota Ignite (Critérios)** no menu lateral.
-- Permite adicionar, editar, ponderar (pesos) e excluir critérios de análise fundamentalista.
-- Botão de **Restaurar Padrões** via `/api/questions/reset`.
+### 6.3. Build de Produção Standalone
+O [`Dockerfile`](file:///c:/Users/Izack/Desktop/Ignite/Dockerfile) utiliza a técnica **Multi-Stage Build** com `output: 'standalone'`, gerando uma imagem de produção ultra-leve (~150MB).
 
-### 6.2. 🖼️ Customização de Avatar e Perfil de Investimento
-- Modal de alteração de imagem de perfil com suporte a URLs diretas e upload Base64 via `/api/user/avatar`.
-- Modal de perfil de investimento (Suitability) para definição de objetivos e horizonte de investimento.
+```bash
+# Gerar build standalone localmente
+npm run build
 
-### 6.3. 🧪 Script de Validação de Carteira
-- Executável via `npm run validate:carteira` (`scripts/validate-carteira.ts`).
-- Valida invariantes matemáticas, arredondamentos e integridade da carteira.
-
-### 6.4. 🌙 Tema Dark, Proventos & Real-Time Quotes
-- Interface padronizada com Tema Dark elegante (configurada nativamente via `next-themes` com `forcedTheme="dark"`).
-- Extrato e gráfico empilhado de proventos (Dividendos, JCP, Rendimentos).
-- Cotações em tempo real via Brapi.dev e Yahoo Finance com Rate Limiting de 30s.
+# Ou rodar a aplicação inteira via Docker Compose
+docker-compose up -d --build
+```
 
 ---
 
-## 7. OpenAPI e Documentação
+## 7. API REST & Especificação OpenAPI 3.0
 
-O projeto possui sua API REST 100% documentada no padrão **OpenAPI 3.0** no arquivo [`openapi.yaml`](./openapi.yaml).
+Todas as rotas da API REST do Ignite estão documentadas no padrão **OpenAPI 3.0 / Swagger** no arquivo [`openapi.yaml`](file:///c:/Users/Izack/Desktop/Ignite/openapi.yaml).
+
+Endpoints principais:
+- `GET /api/portfolio` - Dados consolidados da carteira e alocação.
+- `GET /api/ativos` | `POST /api/ativos` - Listagem e cadastro de ativos.
+- `GET /api/ativos/search?q=ITUB4` - Consulta de cotação em tempo real.
+- `GET /api/ativos/fundamentalist?ticker=ITUB4` - Indicadores fundamentalistas.
+- `GET /api/proventos` | `POST /api/proventos` - Gestão de proventos.
+- `GET /api/questions` | `POST /api/questions/reset` - Gestão de critérios da Nota Ignite.
+- `GET /api/cdi` - Taxa CDI em tempo real via Banco Central.
 
 ---
 
-## 8. Engenharia, Testes e Qualidade de Código
+## 8. Testes, Engenharia e Integração Contínua (CI/CD)
 
-- **Precisão Financeira**: Utilização de `Decimal(10,4)` e `Decimal(15,6)` no Prisma ORM para mitigar problemas com arredondamento binário de ponto flutuante.
-- **Otimização de Renderização**: Modais pesados utilizam Dynamic Imports (`next/dynamic`) para Code-Splitting, e listas de ativos utilizam `useMemo` para mitigar re-renderizações no React.
-- **Testes Unitários & Integração**: Suíte desenvolvida com **Vitest** e `vitest-mock-extended` para tipagem estrita de Mocks do banco.
-- **Testes End-to-End (E2E)**: Suíte automatizada com **Playwright** cobrindo fluxos de Autenticação, Proteção de Rotas, Cadastro de Ativos e Operações Financeiras.
-- **CI/CD Pipeline**: Automação via GitHub Actions para validação de Linting, Testes Unitários, Build Standalone, Testes E2E com PostgreSQL e análise SonarCloud.
+- **Precisão Financeira**: Uso de `Decimal.js` e tipos `@db.Decimal` no Prisma para evitar erros de ponto flutuante.
+- **Otimização no React**: Componentes pesados usam `useMemo`, `useCallback` e `next/dynamic` para code-splitting.
+- **Suíte de Testes Unitários (Vitest)**:
+  ```bash
+  # Rodar todos os testes unitários (55 arquivos, 204 testes)
+  npm test
+  ```
+- **Testes End-to-End (Playwright)**:
+  ```bash
+  # Executar suíte E2E
+  npm run test:e2e
+  ```
+- **Esteira de CI/CD (GitHub Actions)**:
+  O fluxo [`ci.yml`](file:///c:/Users/Izack/Desktop/Ignite/.github/workflows/ci.yml) executa automaticamente a cada push ou PR:
+  1. `lint`: Instalação e verificação com ESLint (`npm run lint`).
+  2. `test`: Testes unitários no Vitest com relatório de cobertura.
+  3. `build`: Validação da compilação do Next.js.
+  4. `e2e`: Testes End-to-End rodando Playwright em um container com PostgreSQL real.
+  5. `sonar`: Análise de qualidade de código no SonarCloud.
 
 ---
 
@@ -236,20 +332,20 @@ O projeto possui sua API REST 100% documentada no padrão **OpenAPI 3.0** no arq
 |---|---|---|
 | **Framework** | Next.js (App Router + Turbopack) | 16.2.x |
 | **Linguagem** | TypeScript | 5.x |
-| **UI** | React | 19.2.4 |
-| **Estilização** | TailwindCSS | 4.x |
+| **Interface (UI)** | React 19 + TailwindCSS v4 | 19.2.4 / 4.x |
+| **Ícones & Design** | Lucide React + Next-Themes (Dark Mode) | 1.25.x |
 | **Banco de Dados** | PostgreSQL | 15 (Alpine) |
-| **ORM** | Prisma Client | 5.22.0 |
+| **ORM** | Prisma Client & Prisma CLI | 5.22.0 |
 | **Autenticação** | NextAuth v5 (Auth.js) | 5.0.0-beta.32 |
 | **Gráficos** | Recharts | 3.9.2 |
 | **Precisão Decimal** | Decimal.js | 10.6.x |
-| **Validação** | Zod | 4.4.x |
+| **Validação de Schemas** | Zod | 4.4.x |
 | **Testes Unitários** | Vitest + `vitest-mock-extended` | 4.1.10 |
 | **Testes E2E** | Playwright | 1.61.1 |
-| **Containerização** | Docker (Multi-stage Standalone) | — |
+| **Containerização** | Docker & Docker Compose | Multi-Stage Standalone |
 
 ---
 
 <p align="center">
-  <sub>Documentação do <strong>Ignite</strong>. Desenvolvido com Next.js, Prisma e PostgreSQL.</sub>
+  <sub>⚡ <strong>Ignite</strong> — Documentação Técnica do Projeto.</sub>
 </p>

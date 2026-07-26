@@ -70,6 +70,7 @@ node_modules/
 jspm_packages/
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # Snowpack dependency directory (https://snowpack.dev/)
 web_modules/
@@ -168,14 +169,13 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
-# docker volumes
+# docker volumes e bancos de dados locais
 postgres_data/
+*.db
+*.db-journal
+*.sqlite
 
-agents.md
 .agent
 .claude
 .claudeignore
 .claudeignore.md
-
-claude.md
-   

@@ -29,7 +29,7 @@ services:
       - "3000:3000"
     environment:
       - DATABASE_URL=postgresql://${POSTGRES_USER:-admin}:${POSTGRES_PASSWORD:-adminpassword}@db:5432/${POSTGRES_DB:-app_db}?schema=public
-      - AUTH_SECRET=${AUTH_SECRET:-e2e-secret-key-test-ignite-123456789}
+      - AUTH_SECRET=${AUTH_SECRET:?defina AUTH_SECRET no .env (openssl rand -base64 32)}
     depends_on:
       db:
         condition: service_healthy

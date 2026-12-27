@@ -1,5 +1,12 @@
 # ⚡ Ignite — Gestão de Carteiras & Rebalanceamento Inteligente / Smart Portfolio Management & Rebalancing
 
+> [!WARNING]
+> **Projeto sem manutenção desde dezembro de 2026.** Não haverá novas versões nem correções de segurança, e issues e PRs não serão respondidos.
+> A licença MIT permite fazer um fork e continuar. Se for usar, atualize as dependências antes.
+>
+> ***Unmaintained since December 2026.** There will be no new versions or security fixes, and issues and pull requests will not be answered.
+> The MIT licence lets you fork it and carry on. If you use it, update the dependencies first.*
+
 > **[English](#-overview-en)** | **[Português](#-visão-geral-do-projeto)**
 > 
 > **Ignite** é um sistema de alta precisão para gestão de carteiras de investimentos, rebalanceamento automático com **Algoritmo Greedy**, análise fundamentalista (**Nota Ignite / Diagrama AUVP**), simulação de aportes, cálculo de rendimentos de renda fixa com deduções fiscais/feriados, acompanhamento de proventos e evolução patrimonial.
@@ -29,8 +36,7 @@ Abra / *Open* **http://localhost:3000** e crie uma conta em / *and sign up at* `
 | Quero... / *I want to...* | Veja / *See* |
 |---|---|
 | Usar ou hospedar / *use or self-host* | [Execução / Running it](#6-instruções-de-inicialização-e-execução) |
-| Contribuir / *contribute* | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| Reportar bug ou sugerir algo / *report a bug or suggest something* | [Issues](https://github.com/izkprt/Ignite/issues/new/choose) |
+| Continuar o projeto no meu fork / *carry on in my own fork* | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Entender a API / *read the API spec* | [openapi.yaml](openapi.yaml) |
 
 ---

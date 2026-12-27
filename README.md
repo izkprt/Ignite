@@ -372,7 +372,6 @@ Endpoints principais:
   2. `test`: Testes unitários no Vitest com relatório de cobertura.
   3. `build`: Validação da compilação do Next.js.
   4. `e2e`: Testes End-to-End rodando Playwright em um container com PostgreSQL real.
-  5. `sonar`: Análise de qualidade de código no SonarCloud.
 
 ---
 

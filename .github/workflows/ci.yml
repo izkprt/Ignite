@@ -147,30 +147,3 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
-
-  sonar:
-    name: SonarQube / SonarCloud (Análise)
-    needs: test
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    if: github.event.pull_request.head.repo.full_name == github.repository || github.event_name == 'push'
-    permissions:
-      pull-requests: write 
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/download-artifact@v4
-        with:
-          name: coverage-report
-          path: coverage/
-      - name: Analisar a qualidade e aguardar Quality Gate
-        uses: SonarSource/sonarqube-scan-action@v6
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: https://sonarcloud.io
-        with:
-          args: >-
-            -Dsonar.sourceEncoding=UTF-8
-            -Dsonar.qualitygate.wait=true

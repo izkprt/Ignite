@@ -31,20 +31,20 @@ Please read the guidelines below to ensure a smooth and organized workflow.
 1. **Fork** the repository to your GitHub account.
 2. **Clone** your fork locally:
    ```bash
-   git clone https://github.com/YOUR-USERNAME/ignite-financas.git
-   cd ignite-financas
+   git clone https://github.com/YOUR-USERNAME/Ignite.git
+   cd Ignite
    ```
 3. **Install dependencies**:
    ```bash
    npm install
    ```
-4. **Setup environment variables**:
+4. **Setup environment variables** (then set `AUTH_SECRET` in `.env`, e.g. with `openssl rand -base64 32`):
    ```bash
    cp .env.example .env
    ```
 5. **Start PostgreSQL database with Docker**:
    ```bash
-   docker-compose up -d db
+   docker compose up -d db
    ```
 6. **Approve post-install scripts (Prisma/esbuild)**:
    ```bash
@@ -115,20 +115,20 @@ Para manter o projeto organizado e seguro, pedimos que leia e siga as diretrizes
 1. **Faça o Fork** do repositório para a sua conta no GitHub.
 2. **Clone** o seu fork para a sua máquina local:
    ```bash
-   git clone https://github.com/SEU-USUARIO/ignite-financas.git
-   cd ignite-financas
+   git clone https://github.com/SEU-USUARIO/Ignite.git
+   cd Ignite
    ```
 3. **Instale as dependências**:
    ```bash
    npm install
    ```
-4. **Configure as variáveis de ambiente**:
+4. **Configure as variáveis de ambiente** (depois preencha `AUTH_SECRET` no `.env`, ex.: com `openssl rand -base64 32`):
    ```bash
    cp .env.example .env
    ```
 5. **Suba o banco de dados PostgreSQL com Docker**:
    ```bash
-   docker-compose up -d db
+   docker compose up -d db
    ```
 6. **Aprove os scripts de instalação nativos (Prisma/esbuild)**:
    ```bash

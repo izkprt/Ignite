@@ -1,5 +1,10 @@
 # ⚡ Contributing to Ignite / Contribuindo com o Ignite
 
+> [!WARNING]
+> **Projeto sem manutenção:** issues e PRs não serão respondidos. Este guia fica para quem quiser continuar em um fork.
+>
+> ***Unmaintained:** issues and pull requests will not be answered. This guide stays for anyone carrying on in a fork.*
+
 > **[English](#english)** | **[Português](#português)**
 
 ---

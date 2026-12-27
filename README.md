@@ -10,6 +10,31 @@
 
 ---
 
+## 🚀 Início rápido / Quick start
+
+Requisitos / *Requirements*: **Node.js 24**, **Docker** (com Compose / *with Compose*), **Git**.
+
+```bash
+git clone https://github.com/izkprt/Ignite.git
+cd Ignite
+npm install
+cp .env.example .env         # preencha AUTH_SECRET / fill in AUTH_SECRET (openssl rand -base64 32)
+docker compose up -d db      # PostgreSQL
+npx prisma db push           # cria as tabelas / creates the tables
+npm run dev
+```
+
+Abra / *Open* **http://localhost:3000** e crie uma conta em / *and sign up at* `/register`. O login com Google é opcional / *Google login is optional*.
+
+| Quero... / *I want to...* | Veja / *See* |
+|---|---|
+| Usar ou hospedar / *use or self-host* | [Execução / Running it](#6-instruções-de-inicialização-e-execução) |
+| Contribuir / *contribute* | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Reportar bug ou sugerir algo / *report a bug or suggest something* | [Issues](https://github.com/izkprt/Ignite/issues/new/choose) |
+| Entender a API / *read the API spec* | [openapi.yaml](openapi.yaml) |
+
+---
+
 ## 📑 Sumário
 
 - [1. Visão Geral do Projeto](#1-visão-geral-do-projeto)
@@ -86,7 +111,7 @@ Investors following an **Asset Allocation** strategy need to maintain target per
 
 ## 2. Arquitetura e Modelagem de Dados
 
-O banco de dados utiliza **PostgreSQL** gerenciado com tipagem estrita via **Prisma ORM**. O esquema completo está definido em [`prisma/schema.prisma`](file:///c:/Users/Izack/Desktop/Ignite/prisma/schema.prisma).
+O banco de dados utiliza **PostgreSQL** gerenciado com tipagem estrita via **Prisma ORM**. O esquema completo está definido em [`prisma/schema.prisma`](prisma/schema.prisma).
 
 ### Diagrama Entidade-Relacionamento (ER)
 
@@ -150,7 +175,7 @@ O banco de dados utiliza **PostgreSQL** gerenciado com tipagem estrita via **Pri
 
 ## 3. Guia de Variáveis de Ambiente (.env)
 
-Copie o arquivo [`.env.example`](file:///c:/Users/Izack/Desktop/Ignite/.env.example) para `.env` e preencha as variáveis de ambiente:
+Copie o arquivo [`.env.example`](.env.example) para `.env` e preencha as variáveis de ambiente:
 
 ```env
 # Conexão com o PostgreSQL
@@ -249,7 +274,7 @@ Determina o perfil (Conservador, Moderado, Arrojado) considerando pontuação de
 - API dedicada de atualização em `/api/user/avatar`.
 
 ### 5.7. 🧪 Script de Validação da Carteira
-- Executável de linha de comando em [`scripts/validate-carteira.ts`](file:///c:/Users/Izack/Desktop/Ignite/scripts/validate-carteira.ts).
+- Executável de linha de comando em [`scripts/validate-carteira.ts`](scripts/validate-carteira.ts).
 - Testa sanidade matemática, arredondamentos e motores de cálculo com:
   ```bash
   npm run validate:carteira
@@ -263,14 +288,15 @@ Determina o perfil (Conservador, Moderado, Arrojado) considerando pontuação de
 
 ```bash
 # 1. Clonar o repositório
-git clone https://github.com/SEU-USUARIO/ignite-financas.git
-cd ignite-financas
+git clone https://github.com/izkprt/Ignite.git
+cd Ignite
 
-# 2. Configurar variáveis de ambiente
+# 2. Instalar as dependências e configurar o ambiente (preencha AUTH_SECRET no .env)
+npm install
 cp .env.example .env
 
 # 3. Subir o banco de dados PostgreSQL no Docker
-docker-compose up -d db
+docker compose up -d db
 
 # 4. Aprovar os scripts de pós-instalação nativos do Prisma e esbuild
 npm install-scripts approve @prisma/client @prisma/engines prisma esbuild unrs-resolver
@@ -296,21 +322,24 @@ npm install-scripts approve @prisma/client @prisma/engines prisma esbuild unrs-r
 ```
 
 ### 6.3. Build de Produção Standalone
-O [`Dockerfile`](file:///c:/Users/Izack/Desktop/Ignite/Dockerfile) utiliza a técnica **Multi-Stage Build** com `output: 'standalone'`, gerando uma imagem de produção ultra-leve (~150MB).
+O [`Dockerfile`](Dockerfile) utiliza a técnica **Multi-Stage Build** com `output: 'standalone'`, gerando uma imagem de produção ultra-leve (~150MB).
 
 ```bash
 # Gerar build standalone localmente
 npm run build
 
-# Ou rodar a aplicação inteira via Docker Compose
-docker-compose up -d --build
+# Ou rodar a aplicação inteira via Docker Compose (defina AUTH_SECRET no .env antes)
+docker compose up -d --build
+
+# Na primeira vez, criar as tabelas (o container do app não faz isso)
+npx prisma db push
 ```
 
 ---
 
 ## 7. API REST & Especificação OpenAPI 3.0
 
-Todas as rotas da API REST do Ignite estão documentadas no padrão **OpenAPI 3.0 / Swagger** no arquivo [`openapi.yaml`](file:///c:/Users/Izack/Desktop/Ignite/openapi.yaml).
+Todas as rotas da API REST do Ignite estão documentadas no padrão **OpenAPI 3.0 / Swagger** no arquivo [`openapi.yaml`](openapi.yaml).
 
 Endpoints principais:
 - `GET /api/portfolio` - Dados consolidados da carteira e alocação.
@@ -338,7 +367,7 @@ Endpoints principais:
   npm run test:e2e
   ```
 - **Esteira de CI/CD (GitHub Actions)**:
-  O fluxo [`ci.yml`](file:///c:/Users/Izack/Desktop/Ignite/.github/workflows/ci.yml) executa automaticamente a cada push ou PR:
+  O fluxo [`ci.yml`](.github/workflows/ci.yml) executa automaticamente a cada push ou PR:
   1. `lint`: Instalação e verificação com ESLint (`npm run lint`).
   2. `test`: Testes unitários no Vitest com relatório de cobertura.
   3. `build`: Validação da compilação do Next.js.

@@ -18,7 +18,7 @@ We maintain security updates for the current major release of Ignite:
 ### Reporting a Vulnerability
 If you discover a security vulnerability within Ignite, please **do not** open a public issue. Instead, follow these steps:
 
-1. Send an email or private message describing the vulnerability to the project maintainers.
+1. Use [**Report a vulnerability**](https://github.com/izkprt/Ignite/security/advisories/new) in the Security tab. Only the maintainers can see it.
 2. Include details on how to reproduce the issue (steps, payload, or proof-of-concept code).
 3. We will acknowledge receipt of your report within **48 hours** and provide periodic updates until the issue is fixed.
 
@@ -38,6 +38,6 @@ Mantemos atualizações de segurança para a versão principal ativa do Ignite:
 ### Relatando uma Vulnerabilidade
 Se você descobrir uma vulnerabilidade de segurança no Ignite, **por favor não abra uma Issue pública**. Siga estes passos:
 
-1. Envie um e-mail ou mensagem privada aos mantenedores do projeto descrevendo a vulnerabilidade.
+1. Use [**Report a vulnerability**](https://github.com/izkprt/Ignite/security/advisories/new) na aba Security. Só os mantenedores conseguem ver.
 2. Inclua detalhes sobre como reproduzir o problema (passo a passo, payload ou código de prova de conceito).
 3. Confirmaremos o recebimento do seu relatório em até **48 horas** e enviaremos atualizações periódicas até que a correção seja publicada.
